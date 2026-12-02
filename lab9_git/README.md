@@ -421,3 +421,62 @@ index 1d8ac37..0000000
 @@ -1 +0,0 @@
 -Evgeniy
 ```
+
+5. <p><b style="color: #5795d7">Добавим текстовый файл со скринами в ветку mybranch</b><p>
+
+- - -
+```yaml
+lab9_git % git add README.md Screen 
+lab9_git % git status
+On branch mybranch
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   README.md
+        new file:   Screen/image-1.png
+        new file:   Screen/image-2.png
+        new file:   Screen/image-3.png
+        new file:   Screen/image-4.png
+        new file:   Screen/image-5.png
+        new file:   Screen/image-6.png
+        new file:   Screen/image.png
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        ../.DS_Store
+        .DS_Store
+
+lab9_git % git commit -m "Добавили текстовый файл с описанием"
+[mybranch a7c59e0] Добавили текстовый файл с описанием
+ 8 files changed, 423 insertions(+)
+ create mode 100644 lab9_git/README.md
+ create mode 100644 lab9_git/Screen/image-1.png
+ create mode 100644 lab9_git/Screen/image-2.png
+ create mode 100644 lab9_git/Screen/image-3.png
+ create mode 100644 lab9_git/Screen/image-4.png
+ create mode 100644 lab9_git/Screen/image-5.png
+ create mode 100644 lab9_git/Screen/image-6.png
+ create mode 100644 lab9_git/Screen/image.png
+zalesov@MacBook-Air--ZLX lab9_git % 
+```
+- - -
+
+Запушим ветку на GitHub
+
+- - -
+```yaml
+lab9_git % git push origin mybranch 
+Enumerating objects: 19, done.
+Counting objects: 100% (19/19), done.
+Delta compression using up to 10 threads
+Compressing objects: 100% (13/13), done.
+Writing objects: 100% (17/17), 342.75 KiB | 34.27 MiB/s, done.
+Total 17 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: 
+remote: Create a pull request for 'mybranch' on GitHub by visiting:
+remote:      https://github.com/gribkid/Prog/pull/new/mybranch
+remote: 
+To https://github.com/gribkid/Prog.git
+ * [new branch]      mybranch -> mybranch
+```
+- - - 
+
