@@ -9,14 +9,14 @@
    
    Для создания нового репозитория в текущей папке используем команду `git init`:
 
-   <img src="screen/image-1.png" width="500">
+   <img src="Screen/image-1.png" width="500">
 
 2. <p><b style="color: #5795d7">Логинимся</b></p>
     Задаем имя и почту автора коммитов , данные будут использоваться для указания автора при каждом сохраненном изменении.
 
     <br>
 
-    <img src="screen/image-2.png" width="500">
+    <img src="Screen/image-2.png" width="500">
     
     <br>
 
@@ -35,7 +35,7 @@
 
     <br>
 
-    <img src="screen/image-3.png" width="500">
+    <img src="Screen/image-3.png" width="500">
 
     <br>
 
@@ -69,7 +69,7 @@ fatal: your current branch 'main' does not have any commits yet #нету сущ
 
 <br>
 
-<img src="screen/image-4.png" width="500"> 
+<img src="Screen/image-4.png" width="500"> 
 
 <br>
 
@@ -155,7 +155,7 @@ Git не показывает отслеживаемые файлы без из�
 
 <br>
 
-<img src="screen/image-5.png" width="500"> 
+<img src="Screen/image-5.png" width="500"> 
 
 <br>
 
@@ -282,7 +282,7 @@ Compressing objects: 100% (5/5), done.
 `orogin` - имя удалённого репозитория, Подробности настройки смотрите в разделе [которое мы ранее настроили для GitHub](#local-repo) <br>
 `main` - название ветки, которую отправляем
 
-<img src="screen/image-6.png" width="700"> 
+<img src="Screen/image-6.png" width="700"> 
 
 <h3 style="color: #965D6E">- - - - - - - - - - - - - - - >   Ветки   < - - - - - - - - - - - - - - -  </h3> 
 
