@@ -977,3 +977,120 @@ Automatic merge failed; fix conflicts and then commit the result.
  ```
  - - -
  
+
+ <h2 id="NA5" style="color: #965D6E">Задание на 5</h2> <br>
+
+ 1. <p><b style="color: #5795d7">Создание новой ветки и работа с ней</b><p>
+
+ создадим новую ветку через 
+ `git branch branch1 && git switch branch1`
+ 
+ Выполним команду `$ echo "This is a relevant fact" > file.txt` и закоммитим изменение
+- - -
+```yaml
+lab9_git % git add file.txt
+lab9_git % git commit -m "This is a relevant fact"           
+[branch1 d0a2803] This is a relevant fact
+ 1 file changed, 1 insertion(+)
+ ```
+ - - -
+ 2. <p><b style="color: #5795d7">Работа с основной веткой</b><p>
+ Перейдем в основную ветку выполним `echo 'This is an indispensable truth!' > file.txt` и закомитим изменения 
+
+`git log --oneline --graph --all`
+- - -
+ ```yaml
+ * 42e7457 (HEAD -> main) This is an indispensable truth
+| * d0a2803 (branch1) This is a relevant fact
+|/  
+* d06a2af (origin/main, origin/HEAD) Обновили README до 4
+*   903888f Слияние с веткой mybranch
+|\  
+| * a25280d (mybranch) README-updt
+| * 1425c64 Установили верхний регистр
+| * 7bd4c59 Add content to greeting.txt
+| * ec5283d Add file greeting.txt
+| * 10b7daf (origin/mybranch) Обновили README 3/6
+| * 4cffd09 Обновили массив
+| * d9b5f34 .
+| * bc2c2db Fix image paths in README.md
+| * a7c59e0 Добавили текстовый файл с описанием
+| * bb7a1eb Добавили два текстовых файла
+* | 1816e88 + скрины
+* | f69fb22 .
+* | bf4fa39 Создан файл 2
+|/  
+* 6ea39a7 Удаление комментария
+* 27a99f7 Обновили комментарий в sort.c
+* bf94eeb добавили функцию сортировки
+```
+- - -
+    обе ветки изменили один и тот же файл file.txt, но по-разному
+
+Мерджим ветку branch1 в main и получаем конфликт в файле `file.txt`
+
+- - -
+```yaml
+<<<<<< HEAD
+This is an indispensable truth!
+=======
+This is a relevant fact
+>>>>>> branch1
+```
+- - -
+
+Вывод `git status`:
+- - -
+```yaml
+lab9_git % git status
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths: #конфликт тут
+  (use "git add <file>..." to mark resolution)
+        both modified:   file.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        ../.DS_Store
+        .DS_Store
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+- - -
+
+Уберем служебные маркеры и оставим оба варианта в файле
+
+вывод через `git log --oneline --graph`
+- - -
+```yaml
+* 42e7457 (HEAD -> main) This is an indispensable truth # конфликт тут
+* d06a2af (origin/main, origin/HEAD) Обновили README до 4
+*   903888f Слияние с веткой mybranch
+|\  
+| * a25280d (mybranch) README-updt
+| * 1425c64 Установили верхний регистр
+| * 7bd4c59 Add content to greeting.txt
+| * ec5283d Add file greeting.txt
+| * 10b7daf (origin/mybranch) Обновили README 3/6
+| * 4cffd09 Обновили массив
+| * d9b5f34 .
+| * bc2c2db Fix image paths in README.md
+| * a7c59e0 Добавили текстовый файл с описанием
+| * bb7a1eb Добавили два текстовых файла
+* | 1816e88 + скрины
+* | f69fb22 .
+* | bf4fa39 Создан файл 2
+|/  
+* 6ea39a7 Удаление комментария
+* 27a99f7 Обновили комментарий в sort.c
+* bf94eeb добавили функцию сортировки
+```
+- - -
