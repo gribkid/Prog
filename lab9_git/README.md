@@ -1094,7 +1094,8 @@ no changes added to commit (use "git add" and/or "git commit -a")
 ```
 - - -
 
- 3. <p><b style="color: #5795d7">Находясь в ветке master создадим файл mergesort.py с содержимым из base.py</b><p>
+
+ 3. <p><b style="color: #5795d7">Находясь в ветке main создадим файл mergesort.py с содержимым из base.py</b><p>
 
  - - -
 ```python
@@ -1257,7 +1258,7 @@ def merge_sort4(m):
 ```yaml
 lab9_git % git add mergesort.py 
 lab9_git % git commit -m "Изменение mergesort.py на код из lefty.py" 
-[Mergesort-Impl 7a9df18] Изменение mergesort.py на код из lefty.py
+[main 7e3fdc8] Изменение mergesort.py на код из lefty.py
  1 file changed, 4 insertions(+), 4 deletions(-)
  ```
  - - -
@@ -1331,9 +1332,10 @@ def merge_sort4(m):
     # Merge and return
     return list(merge(first, second, third, last))
 
-
-
 ```
 - - -
 
 Пушим изменения на удаленный репозиторий...
+
+ 
+
