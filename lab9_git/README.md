@@ -1106,14 +1106,14 @@ def merge_sort(m):
 
   4. <p><b style="color: #5795d7">Проиндексируем файл и закоммитим<b><p>
 
-   - - -
+- - -
 ```yaml
 lab9_git % git add mergesort.py && git commit -m "Добавлен mergesort.py"
 
 [main a11b2ce] Добавлен mergesort.py
  1 file changed, 3 insertions(+)
  create mode 100644 lab9_git/mergesort.py
-```
+ ```
  - - -
 
 5. <p><b style="color: #5795d7">Создадим новую ветку Mergesort-Impl<b><p>
@@ -1261,3 +1261,79 @@ lab9_git % git commit -m "Изменение mergesort.py на код из lefty
  1 file changed, 4 insertions(+), 4 deletions(-)
  ```
  - - -
+
+
+Решаем конфликт в файле : оставим реализацию lefty.py как основную и уберем блоки , созданные веткой Mergesort-Impl с кодом из righty.py
+
+ <br>
+
+<img src="Screen/image-9.png" width="500">
+
+<br>
+
+
+итоговый код:
+- - -
+```py
+
+from heapq import merge
+
+
+def merge_sort2(m):
+    """Sort list, using two part merge sort"""
+
+    if len(m) <= 1:
+        return m
+
+    # Determine the pivot point
+    middle = len(m) // 2
+
+    # Split the list at the pivot
+
+    left = m[:middle]
+    right = m[middle:]
+
+
+    # Sort recursively
+    right = merge_sort2(right)
+    left = merge_sort2(left)
+
+    # Merge and return
+    return list(merge(right, left))
+
+
+def merge_sort4(m):
+    """Sort list, using four part merge sort"""
+
+    if len(m) <= 4:
+        return sorted(m)
+
+    # Determine the pivot point
+    middle = len(m) // 2
+    leftMiddle = middle // 2
+    rightMiddle = middle + leftMiddle
+
+    # Split the list at the pivots
+    first = m[:leftMiddle]
+    second = m[leftMiddle:middle]
+    third = m[middle:rightMiddle]
+
+    last = m[rightMiddle:]
+
+
+    # Sort recursively
+    first = merge_sort4(first)
+    second = merge_sort4(second)
+    third = merge_sort4(third)
+
+    last = merge_sort4(last)
+
+    # Merge and return
+    return list(merge(first, second, third, last))
+
+
+
+```
+- - -
+
+Пушим изменения на удаленный репозиторий...
