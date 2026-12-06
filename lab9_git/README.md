@@ -2,6 +2,13 @@
 
 <br>
 
+
+<h3><b style="color: #965D6E">Разделы на оценки</b></h3>
+
+- [Задание на 3](#NA3)
+- [Задание на 4](#NA4)
+- [Задание на 5](#NA5)
+
 ## <span style="color: #965D6E">Создание и настройка локального репозитория</span>
 <br>
 
@@ -42,7 +49,9 @@
     `git remote -v` - позволяет посмотреть удаленные подключенные репозитории; флаг `-v` включает подробную информацию о репозитории с адресом, откуда Git принимает изменения( *fetch* ) и куда отправляет( *push* )
     <br>
 
-<h2 style="color: #965D6E">Задание на 3</h2> <br>
+
+<h2 id="NA3" style="color: #965D6E">Задание на 3</h2> <br>
+
 
 1. <p><b style="color: #5795d7">Используем git status для проверки текущего состояния локального репозитория</b><p>
 - - -
@@ -405,7 +414,10 @@ lab9_git % ls
 README.md       Screen          file.txt        myName          sort.c
 ```
 - - - 
-`git diff mybranch main` - сравним ветку main относительно ветки mybranch 
+
+`git diff mybranch main` - сравним ветку main относительно ветки mybranch <br>
+(git diff A B - как нужно изменить A, чтобы получить B)
+
 - - - 
 ```yaml
 lab9_git % git diff mybranch main  
@@ -477,5 +489,443 @@ remote:      https://github.com/gribkid/Prog/pull/new/mybranch
 remote: 
 To https://github.com/gribkid/Prog.git
  * [new branch]      mybranch -> mybranch
+```
+- - - 
+<br><br><br>
+
+
+<h2 id="NA4" style="color: #965D6E">Задание на 4</h2> <br>
+
+1. <p><b style="color: #5795d7">Изменим sort.c в ветке mybranch</b><p>
+```C
+#include <stdio.h>
+
+void sortArr(int *arr, int n){
+    int k = 0;
+    for(int i = 0; i < n - 1; i++){
+        for (int j = i + 1; j < n; j++){
+            if (arr[i] > arr[j]){
+                k = arr[j];
+                arr[j] = arr[i];
+                arr[i] = k;
+            }
+        }
+    }
+} 
+
+int main() {
+    int a[] = {4, 2, 0};
+    int n = sizeof(a) / sizeof(a[0]);
+
+    sortArr(a, n);
+
+    for (int i = 0; i < n; i++) {
+        printf("%d ", a[i]);
+    }
+
+    return 0;
+}
+```
+- - -
+2. <p><b style="color: #5795d7">Выводы через diff</b><p>
+
+- `git diff sort.c` 
+- - -
+```yaml 
+ab9_git % git diff sort.c
+diff --git a/lab9_git/sort.c b/lab9_git/sort.c
+index 2dbaba9..0d1c180 100644
+--- a/lab9_git/sort.c
++++ b/lab9_git/sort.c
+@@ -1,3 +1,5 @@
++#include <stdio.h>
++
+ void sortArr(int *arr, int n){
+     int k = 0;
+     for(int i = 0; i < n - 1; i++){
+@@ -9,4 +11,17 @@ void sortArr(int *arr, int n){
+             }
+         }
+     }
+-} 
+\ No newline at end of file
++} 
++
++int main() {
++    int a[] = {4, 2, 0};
++    int n = sizeof(a) / sizeof(a[0]);
++
++    sortArr(a, n);
++
++    for (int i = 0; i < n; i++) {
++        printf("%d ", a[i]);
++    }
++
++    return 0;
++}
+```
+- - -
+
+- `git diff --staged`
+> ничего не вывел
+ - `git add sort.c` + `git diff sort.c`
+ > вывод: снова пусто
+ - `git diff --staged`
+
+- - -
+ ```yaml
+lab9_git % git diff --staged
+diff --git a/lab9_git/sort.c b/lab9_git/sort.c
+index 2dbaba9..0d1c180 100644
+--- a/lab9_git/sort.c
++++ b/lab9_git/sort.c
+@@ -1,3 +1,5 @@
++#include <stdio.h>
++
+ void sortArr(int *arr, int n){
+     int k = 0;
+     for(int i = 0; i < n - 1; i++){
+@@ -9,4 +11,17 @@ void sortArr(int *arr, int n){
+             }
+         }
+     }
+-} 
+\ No newline at end of file
++} 
++
++int main() {
++    int a[] = {4, 2, 0};
++    int n = sizeof(a) / sizeof(a[0]);
++
++    sortArr(a, n);
++
++    for (int i = 0; i < n; i++) {
++        printf("%d ", a[i]);
++    }
++
++    return 0;
++}
+\ No newline at end of file
+ ```
+  - - -
+  - Удалим число из массива в sort + `git diff sort.c`
+  - - - 
+  ```yaml
+git diff sort.c
+diff --git a/lab9_git/sort.c b/lab9_git/sort.c
+index 0d1c180..2362aac 100644
+--- a/lab9_git/sort.c
++++ b/lab9_git/sort.c
+@@ -14,7 +14,7 @@ void sortArr(int *arr, int n){
+ } 
+ 
+ int main() {
+-    int a[] = {4, 2, 0};
++    int a[] = {4, 2};
+     int n = sizeof(a) / sizeof(a[0]);
+ 
+     sortArr(a, n);
+  ```
+  - - -
+<h3 align="center" style="color: 
+#965D6E">Пояснение пунктам</h3>
+
+1.`git diff sort.c`
+
+Команда показывает изменения файла `sort.c` относительно версии, находящейся в области подготовки (Stage). Видим добавление библиотеки `stdio.h` и функции `main()`. В нашем случае Stage был пуст, поэтому сравнение производилось относительно версии файла из последнего коммита.
+
+2.`git diff --staged`
+
+Команда сравнивает изменения, добавленные в stage, с последним коммитом. Тк на данном этапе область подготовки была пустой, никаких изменений не было.
+
+3.`git add sort.c` и `git diff sort.c`
+
+После добавления файла в stage команда `git diff sort.c` ничего не выводит, тк рабочая версия файла совпадает с подготовленной.
+
+4.`git diff --staged`
+
+Теперь команда показывает все изменения файла `sort.c`, добавленные в stage, относительно последнего коммита.
+
+5.Удаление числа из массива и `git diff sort.c`
+
+После удаления числа `0` команда показывает разницу между рабочей версией файла и stage. Cтрока с массивом `{4, 2, 0}` заменена на `{4, 2}`.
+
+6.`git diff --staged`
+
+Подготовленная версия файла остаётся прежней и содержит массив `{4, 2, 0}`, поскольку после удаления числа команда `git add` повторно не выполнялась.
+
+3. <p><b style="color: #5795d7">Проверим результат через git status</b><p>
+
+- - - 
+```yaml
+lab9_git % git status 
+On branch mybranch
+Changes to be committed: # новые изменения в stage с {4, 2, 0}
+  (use "git restore --staged <file>..." to unstage)
+        modified:   sort.c
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+        modified:   sort.c # новые изменения в рабчей версии с {4, 2}
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        ../.DS_Store
+        .DS_Store
+```
+3. <p><b style="color: #5795d7">Отменим индексацию изменения</b><p>
+`restore` — восстанавливаем предыдущее состояние.
+
+>флаг поможет задать уровень восстановления <br><br>
+`git restore --staged sort.c` - восстановит версию с последнего коммита до уровня stage <br>
+HEAD: {4, 2, 0}<br>
+Stage: {4, 2, 0} <br>
+Рабочая версия: {4, 2} <br><br>
+`git restore sort.c` - восстановит версию с области подготовки до рабочей версии <br>
+HEAD: {4, 2, 0}<br>
+Stage: {4, 2, 2} <br>
+Рабочая версия: {4, 2,2} <br>
+
+Текущий вывод git status:
+- - -
+```yaml
+lab9_git % git status
+On branch mybranch
+Changes not staged for commit: 
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+        modified:   sort.c
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        ../.DS_Store
+        .DS_Store
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+- - -
+Изменения из `Changes to be committed пропали`, т.к. теперь они совпадают с версией `sort.c` последнего коммита
+
+**Добавляем и коммитим**
+
+```yaml
+lab9_git % git add sort.c && git commit -m "Обновили массив" 
+[mybranch 4cffd09] Обновили массив
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+```
+**Просмотрим журнал**
+
+```yaml
+lab9_git % git log --oneline --graph
+* 4cffd09 (HEAD -> mybranch) Обновили массив
+* d9b5f34 (origin/mybranch) .
+* bc2c2db Fix image paths in README.md
+* a7c59e0 Добавили текстовый файл с описанием
+* bb7a1eb Добавили два текстовых файла
+* 6ea39a7 Удаление комментария
+* 27a99f7 Обновили комментарий в sort.c
+* bf94eeb добавили функцию сортировки
+```
+**Добавим строку printf(“hello git\n”) в main()**
+
+Проверим состояние
+- - -
+```yaml
+lab9_git % git status
+On branch mybranch
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+        modified:   sort.c
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        ../.DS_Store
+        .DS_Store
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+- - -
+
+**Применим git restore sort.c**
+> строка printf(“hello git\n”) пропала, а если быть точнее, то наша рабочая версия заменилась на версию из области подготовки 
+
+- - -
+```yaml
+ab9_git % git status 
+On branch mybranch
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        ../.DS_Store
+        .DS_Store
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+- - -
+ `modified:   sort.c` исчез , т.к. наша рабочая версия файла , совпадает с версией файла из stage
+- - -
+<h3 align="center" style="color: 
+#965D6E">Ветки и  ff-merge </h3>
+
+Создадим файл, проиндексируем и закоммитим его 
+- - -
+```yaml
+lab9_git % touch greeting.txt && git add greeting.txt && git commit -m "Add file greeting.txt"
+
+[mybranch ec5283d] Add file greeting.txt
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 lab9_git/greeting.txt
+```
+- - -
+Добиавим слово "hello" и проделаем те же действия 
+- - - 
+```yaml
+lab9_git % touch greeting.txt && git add greeting.txt && git commit -m "Add content to greeting.txt"
+
+[mybranch 7bd4c59] Add content to greeting.txt
+ 1 file changed, 1 insertion(+)
+```
+- - -
+
+4. <p><b style="color: #5795d7">Cоздадим новую ветку</b><p>
+- - - 
+```yaml
+M       lab9_git/README.md
+Switched to branch 'feature/uppercase'
+On branch feature/uppercase
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        ../.DS_Store
+        .DS_Store
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+- - -
+5. <p><b style="color: #5795d7">Отредактируем greeting.txt</b><p>
+
+заменим символы в слове на верхний регистр и закомитим
+- - -
+```yaml
+lab9_git % git add greeting.txt                         
+lab9_git % git commit -m "Установили верхний регистр"
+[feature/uppercase 1425c64] Установили верхний регистр
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ ```
+ - - -
+ `git branch` :
+ - - -
+```yaml
+* feature/uppercase
+  main
+  mybranch
+ ```
+ - - -
+  `git log --oneline --graph –-all` :
+ - - -
+```yaml
+* 1425c64 (HEAD -> feature/uppercase) Установили верхний регистр
+* 7bd4c59 (mybranch) Add content to greeting.txt
+* ec5283d Add file greeting.txt
+* 10b7daf (origin/mybranch) Обновили README 3/6
+* 4cffd09 Обновили массив
+* d9b5f34 .
+* bc2c2db Fix image paths in README.md
+* a7c59e0 Добавили текстовый файл с описанием
+* bb7a1eb Добавили два текстовых файла
+| * 1816e88 (origin/main, origin/HEAD, main) + скрины
+| * f69fb22 .
+| * bf4fa39 Создан файл 2
+|/  
+* 6ea39a7 Удаление комментария
+* 27a99f7 Обновили комментарий в sort.c
+* bf94eeb добавили функцию сортировки
+ ```
+ - - -
+Переключимся в ветку mybranch и проверим запись файла 
+- - -
+```yaml
+lab9_git % git branch                             
+  feature/uppercase
+  main
+* mybranch
+lab9_git % cat greeting.txt 
+hello%      
+
+```
+ - - -
+<br>
+
+Сравним ветки (`git diff mybranch feature/uppercase`) - как нужно изменить **mybranch** чтобы получить содержимое **feature/uppercase**
+
+
+<br>
+
+ - - -
+ ```yaml
+lab9_git % git diff mybranch feature/uppercase
+diff --git a/lab9_git/greeting.txt b/lab9_git/greeting.txt
+index b6fc4c6..d9605cb 100644
+--- a/lab9_git/greeting.txt
++++ b/lab9_git/greeting.txt
+@@ -1 +1 @@
+-hello # старая строка
+\ No newline at end of file
++HELLO # новая строка
+\ No newline at end of file
+ ```
+ - - -
+
+ 6. <p><b style="color: #5795d7">Объеденим ветки</b><p>
+ > Принцип работы при слиянии : <br>
+ `git switch` куда переносим <br>
+ `git merge` откуда берем
+- - -
+```yaml
+lab9_git % git switch mybranch         
+M       lab9_git/README.md
+Switched to branch 'mybranch'
+lab9_git % git merge feature/uppercase
+Updating 7bd4c59..1425c64
+Fast-forward
+ lab9_git/greeting.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+- - -
+
+    7bd4c59 — коммит, на котором находилась mybranch до слияния. выв
+
+    1425c64 — коммит, до которого она переместилась после слияния.
+
+Слово в ветке mybranch обновилось
+- - -
+```yaml
+lab9_git % cat greeting.txt 
+HELLO%
+```
+- - - 
+
+Удалим ветку с заглавными буквами
+- - -
+```yaml
+lab9_git % git branch -d feature/uppercase
+Deleted branch feature/uppercase (was 1425c64).
+lab9_git % git branch
+  main
+* mybranch
+lab9_git % 
 ```
 - - - 
