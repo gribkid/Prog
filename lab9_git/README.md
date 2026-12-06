@@ -409,7 +409,8 @@ lab9_git % ls
 README.md       Screen          file.txt        myName          sort.c
 ```
 - - - 
-`git diff mybranch main` - сравним ветку main относительно ветки mybranch 
+`git diff mybranch main` - сравним ветку main относительно ветки mybranch <br>
+(git diff A B - как нужно изменить A, чтобы получить B)
 - - - 
 ```yaml
 lab9_git % git diff mybranch main  
@@ -764,3 +765,160 @@ no changes added to commit (use "git add" and/or "git commit -a")
 ```
 - - -
  `modified:   sort.c` исчез , т.к. наша рабочая версия файла , совпадает с версией файла из stage
+- - -
+<h3 align="center" style="color: 
+#965D6E">Ветки и  ff-merge </h3>
+
+Создадим файл, проиндексируем и закоммитим его 
+- - -
+```yaml
+lab9_git % touch greeting.txt && git add greeting.txt && git commit -m "Add file greeting.txt"
+
+[mybranch ec5283d] Add file greeting.txt
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 lab9_git/greeting.txt
+```
+- - -
+Добиавим слово "hello" и проделаем те же действия 
+- - - 
+```yaml
+lab9_git % touch greeting.txt && git add greeting.txt && git commit -m "Add content to greeting.txt"
+
+[mybranch 7bd4c59] Add content to greeting.txt
+ 1 file changed, 1 insertion(+)
+```
+- - -
+
+4. <p><b style="color: #5795d7">Cоздадим новую ветку</b><p>
+- - - 
+```yaml
+M       lab9_git/README.md
+Switched to branch 'feature/uppercase'
+On branch feature/uppercase
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        ../.DS_Store
+        .DS_Store
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+- - -
+5. <p><b style="color: #5795d7">Отредактируем greeting.txt</b><p>
+
+заменим символы в слове на верхний регистр и закомитим
+- - -
+```yaml
+lab9_git % git add greeting.txt                         
+lab9_git % git commit -m "Установили верхний регистр"
+[feature/uppercase 1425c64] Установили верхний регистр
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ ```
+ - - -
+ `git branch` :
+ - - -
+```yaml
+* feature/uppercase
+  main
+  mybranch
+ ```
+ - - -
+  `git log --oneline --graph –-all` :
+ - - -
+```yaml
+* 1425c64 (HEAD -> feature/uppercase) Установили верхний регистр
+* 7bd4c59 (mybranch) Add content to greeting.txt
+* ec5283d Add file greeting.txt
+* 10b7daf (origin/mybranch) Обновили README 3/6
+* 4cffd09 Обновили массив
+* d9b5f34 .
+* bc2c2db Fix image paths in README.md
+* a7c59e0 Добавили текстовый файл с описанием
+* bb7a1eb Добавили два текстовых файла
+| * 1816e88 (origin/main, origin/HEAD, main) + скрины
+| * f69fb22 .
+| * bf4fa39 Создан файл 2
+|/  
+* 6ea39a7 Удаление комментария
+* 27a99f7 Обновили комментарий в sort.c
+* bf94eeb добавили функцию сортировки
+ ```
+ - - -
+Переключимся в ветку mybranch и проверим запись файла 
+- - -
+```yaml
+lab9_git % git branch                             
+  feature/uppercase
+  main
+* mybranch
+lab9_git % cat greeting.txt 
+hello%      
+
+```
+ - - -
+<br>
+
+Сравним ветки (`git diff mybranch feature/uppercase`) - как нужно изменить **mybranch** чтобы получить содержимое **feature/uppercase**
+
+
+<br>
+
+ - - -
+ ```yaml
+lab9_git % git diff mybranch feature/uppercase
+diff --git a/lab9_git/greeting.txt b/lab9_git/greeting.txt
+index b6fc4c6..d9605cb 100644
+--- a/lab9_git/greeting.txt
++++ b/lab9_git/greeting.txt
+@@ -1 +1 @@
+-hello # старая строка
+\ No newline at end of file
++HELLO # новая строка
+\ No newline at end of file
+ ```
+ - - -
+
+ 6. <p><b style="color: #5795d7">Объеденим ветки</b><p>
+ > Принцип работы при слиянии : <br>
+ `git switch` куда переносим <br>
+ `git merge` откуда берем
+- - -
+```yaml
+lab9_git % git switch mybranch         
+M       lab9_git/README.md
+Switched to branch 'mybranch'
+lab9_git % git merge feature/uppercase
+Updating 7bd4c59..1425c64
+Fast-forward
+ lab9_git/greeting.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+- - -
+
+    7bd4c59 — коммит, на котором находилась mybranch до слияния. выв
+
+    1425c64 — коммит, до которого она переместилась после слияния.
+
+Слово в ветке mybranch обновилось
+- - -
+```yaml
+lab9_git % cat greeting.txt 
+HELLO%
+```
+- - - 
+
+Удалим ветку с заглавными буквами
+- - -
+```yaml
+lab9_git % git branch -d feature/uppercase
+Deleted branch feature/uppercase (was 1425c64).
+lab9_git % git branch
+  main
+* mybranch
+lab9_git % 
+```
+- - - 
