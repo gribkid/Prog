@@ -219,7 +219,7 @@ Untracked files:
 lab9_git % git commit -m "Обновили комментарий в sort.c"
 [main 27a99f7] Обновили комментарий в sort.c
  1 file changed, 1 insertion(+)
-zalesov@MacBook-Air--ZLX lab9_git % 
+lab9_git % 
 ```
 - - -
 
@@ -468,7 +468,6 @@ lab9_git % git commit -m "Добавили текстовый файл с опи
  create mode 100644 lab9_git/Screen/image-5.png
  create mode 100644 lab9_git/Screen/image-6.png
  create mode 100644 lab9_git/Screen/image.png
-zalesov@MacBook-Air--ZLX lab9_git % 
 ```
 - - -
 
@@ -1094,3 +1093,171 @@ no changes added to commit (use "git add" and/or "git commit -a")
 * bf94eeb добавили функцию сортировки
 ```
 - - -
+
+ 3. <p><b style="color: #5795d7">Находясь в ветке master создадим файл mergesort.py с содержимым из base.py</b><p>
+
+ - - -
+```python
+def merge_sort(m):
+    """Sort list m, using merge sort"""
+    return m.sort() # TODO: Replace with actual implementation
+```
+ - - -
+
+  4. <p><b style="color: #5795d7">Проиндексируем файл и закоммитим<b><p>
+
+   - - -
+```yaml
+lab9_git % git add mergesort.py && git commit -m "Добавлен mergesort.py"
+
+[main a11b2ce] Добавлен mergesort.py
+ 1 file changed, 3 insertions(+)
+ create mode 100644 lab9_git/mergesort.py
+```
+ - - -
+
+5. <p><b style="color: #5795d7">Создадим новую ветку Mergesort-Impl<b><p>
+
+- - -
+```yaml
+lab9_git % git branch Mergesort-Impl && git switch Mergesort-Impl
+M       lab9_git/README.md
+Switched to branch 'Mergesort-Impl'
+```
+- - -
+Заменим в этой ветке код файла `mergesort.py` на код из righty.py и закоммитим
+
+ - - -
+```python
+
+from heapq import merge
+
+
+def merge_sort2(m):
+    """Sort list, using two part merge sort"""
+
+    if len(m) <= 1:
+        return m
+
+    # Determine the pivot point
+    middle = len(m) // 2
+
+    # Split the list at the pivot
+    right = m[middle:]
+    left = m[:middle]
+
+    # Sort recursively
+    right = merge_sort2(right)
+    left = merge_sort2(left)
+
+    # Merge and return
+    return list(merge(right, left))
+
+
+def merge_sort4(m):
+    """Sort list, using four part merge sort"""
+
+    if len(m) <= 4:
+        return sorted(m)
+
+    # Determine the pivot point
+    middle = len(m) // 2
+    leftMiddle = middle // 2
+    rightMiddle = middle + leftMiddle
+
+    # Split the list at the pivots
+    first = m[:leftMiddle]
+    second = m[leftMiddle:middle]
+    third = m[middle:rightMiddle]
+    fourth = m[rightMiddle:]
+
+    # Sort recursively
+    first = merge_sort4(first)
+    second = merge_sort4(second)
+    third = merge_sort4(third)
+    fourth = merge_sort4(fourth)
+
+    # Merge and return
+    return list(merge(first, second, third, fourth))
+```
+ - - -
+
+- - -
+```yaml
+ lab9_git % git add mergesort.py 
+lab9_git % git commit -m "Обновлен mergesort.py"
+[Mergesort-Impl a9ca7c1] Обновлен mergesort.py
+ 1 file changed, 50 insertions(+), 3 deletions(-)
+ ```
+ - - -
+
+6. <p><b style="color: #5795d7">Вносим новые изменения в файл ветки main<b><p>
+
+Поменяем код файла mergesort.py на код из lefty.py
+
+- - -
+```yaml
+
+from heapq import merge
+
+
+def merge_sort2(m):
+    """Sort list, using two part merge sort"""
+
+    if len(m) <= 1:
+        return m
+
+    # Determine the pivot point
+    middle = len(m) // 2
+
+    # Split the list at the pivot
+    left = m[:middle]
+    right = m[middle:]
+
+    # Sort recursively
+    right = merge_sort2(right)
+    left = merge_sort2(left)
+
+    # Merge and return
+    return list(merge(right, left))
+
+
+def merge_sort4(m):
+    """Sort list, using four part merge sort"""
+
+    if len(m) <= 4:
+        return sorted(m)
+
+    # Determine the pivot point
+    middle = len(m) // 2
+    leftMiddle = middle // 2
+    rightMiddle = middle + leftMiddle
+
+    # Split the list at the pivots
+    first = m[:leftMiddle]
+    second = m[leftMiddle:middle]
+    third = m[middle:rightMiddle]
+    last = m[rightMiddle:]
+
+    # Sort recursively
+    first = merge_sort4(first)
+    second = merge_sort4(second)
+    third = merge_sort4(third)
+    last = merge_sort4(last)
+
+    # Merge and return
+    return list(merge(first, second, third, last))
+
+```
+- - -
+
+Коммитим
+
+- - -
+```yaml
+lab9_git % git add mergesort.py 
+lab9_git % git commit -m "Изменение mergesort.py на код из lefty.py" 
+[Mergesort-Impl 7a9df18] Изменение mergesort.py на код из lefty.py
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+ ```
+ - - -
