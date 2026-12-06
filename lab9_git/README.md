@@ -929,3 +929,51 @@ lab9_git % git branch
 lab9_git % 
 ```
 - - - 
+
+ 7. <p><b style="color: #5795d7">Объеденим ветки main и mybranch</b><p>
+
+ - - -
+ ```yaml
+lab9_git % git switch main
+Switched to branch 'main'
+lab9_git % git merge mybranch 
+Auto-merging lab9_git/README.md
+CONFLICT (add/add): Merge conflict in lab9_git/README.md
+Automatic merge failed; fix conflicts and then commit the result.
+ ```
+ - - -
+ Конфликт возник из-за различий в версиях одного файла в двух ветках. Git выделил конфликтующие участки специальной маркеровкой.
+
+<img src="Screen/image-7.png" width="500">
+
+Для решения конфликта необходимо вручную выбрать или объединить нужные изменения, удалить специальные маркеры, добавить исправленный файл в Stage и закоммитить.
+
+Также были добавлены новые файлы, которые сразу добавились в область подготовки + измененный файл , в котором не было конфликта
+<br>
+
+<img src="Screen/image-8.png" width="500">
+
+<br>
+
+ - - -
+ ```yaml
+*   903888f (HEAD -> main) Слияние с веткой mybranch
+|\  
+| * a25280d (mybranch) README-updt
+| * 1425c64 Установили верхний регистр
+| * 7bd4c59 Add content to greeting.txt
+| * ec5283d Add file greeting.txt
+| * 10b7daf (origin/mybranch) Обновили README 3/6
+| * 4cffd09 Обновили массив
+| * d9b5f34 .
+| * bc2c2db Fix image paths in README.md
+| * a7c59e0 Добавили текстовый файл с описанием
+| * bb7a1eb Добавили два текстовых файла
+* | 1816e88 (origin/main, origin/HEAD) + скрины
+* | f69fb22 .
+* | bf4fa39 Создан файл 2
+|/  
+* 6ea39a7 Удаление комментария
+ ```
+ - - -
+ 
