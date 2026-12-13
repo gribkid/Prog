@@ -1,0 +1,3 @@
+[submodule "lab9_gameoflife"]
+	path = lab9_gameoflife
+	url = https://github.com/pistachioFan/pl_gameoflife
